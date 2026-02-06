@@ -1,0 +1,68 @@
+# RCTB - Robot Control Test Bench Configuration
+# Multi-robot system parameters
+
+# Robot hardware configuration
+robots:
+  robot_1:
+    port: 56789
+    command_prefix: "FF"
+    command_suffix: "E"
+    role: "leader"
+    initial_position: 0.0      # Leader starts at position 0 meters
+    description: "Green robot - follows predefined trajectory"
+  robot_2:
+    port: 56790
+    command_prefix: "AA"
+    command_suffix: "B"
+    role: "follower"
+    follows: 1
+    initial_position: -0.95    # Starts 0.95m behind robot 1
+    description: "Red robot - follows Robot 1"
+  robot_3:
+    port: 56792
+    command_prefix: "GG"
+    command_suffix: "H"
+    role: "follower"
+    follows: 2
+    initial_position: -1.90    # Starts 0.95m behind robot 2 (1.90m behind robot 1)
+    description: "Robot 3 - follows Robot 2"
+
+# Control algorithm parameters
+control:
+  time_interval: 0.1        # Control loop frequency (200ms)
+  max_speed: 1.0           # Maximum allowed speed (m/s)
+  min_speed: 0.0           # Minimum allowed speed (m/s)
+  
+  # ACC-specific parameters
+  acc:
+    k_v: 0.2               # Velocity gain
+    k_g: 0.2               # Gap gain
+    time_headway: 2.0      # Desired time headway (T_d)
+    stability_threshold: 0.15  # Headway change threshold
+    # Note: removed 'desired_headway' - ACC uses only time-based headway
+  
+  # Future algorithm parameters can be added here
+  # pid:
+  #   kp: 1.0
+  #   ki: 0.1
+  #   kd: 0.05
+  # 
+  # mpc:
+  #   prediction_horizon: 10
+  #   control_horizon: 5
+
+# Network settings
+network:
+  host: "192.168.1.103"    # Update this to match your robot network
+  timeout: 1.0             # Socket timeout in seconds
+
+# Data logging settings
+logging:
+  save_interval: 10.0      # Periodic save interval (seconds)
+  analysis_interval: 5.0   # Real-time analysis interval (seconds)
+  safety_threshold: 0.5    # Minimum safe headway (meters)
+
+# System settings
+system:
+  startup_delay: 0.5       # Delay between component startups (seconds)
+  shutdown_timeout: 5.0    # Maximum time to wait for clean shutdown

@@ -1,0 +1,17 @@
+# ROS 2 / colcon build outputs
+build/
+install/
+log/
+
+# Local experiment data (keep the folder via .gitkeep; don't commit contents)
+**/data/*
+!**/data/.gitkeep
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
